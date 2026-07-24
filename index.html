@@ -1,110 +1,351 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sitio de prueba de Rubiela</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="src/styles/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sonora - Instrumentos & Clases de Música</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --orange-primary: #ea580c;
+        --orange-hover: #c2410c;
+        --orange-soft: #fff7ed;
+        --orange-badge: #ffedd5;
+        --orange-accent: #f97316;
+        --text-dark: #1e293b;
+        --text-muted: #64748b;
+    }
+
+    body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background-color: #fafaf9;
+        color: var(--text-dark);
+    }
+
+    /* Navbar */
+    .navbar-custom {
+        background-color: #ffffff;
+        border-bottom: 2px solid var(--orange-badge);
+    }
+    .navbar-custom .nav-link {
+        color: var(--text-dark);
+        font-weight: 500;
+    }
+    .navbar-custom .nav-link.active,
+    .navbar-custom .nav-link:hover {
+        color: var(--orange-primary);
+    }
+
+    .icon-box-orange {
+        border-radius: 14px;
+        background-color: var(--orange-soft);
+        color: var(--orange-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Hero */
+    .hero-section {
+        background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+        padding: 90px 0 100px;
+        border-bottom-left-radius: 32px;
+        border-bottom-right-radius: 32px;
+        position: relative;
+        overflow: hidden;
+    }
+    .hero-section::before {
+        content: "";
+        position: absolute;
+        width: 320px;
+        height: 320px;
+        background: rgba(249, 115, 22, 0.12);
+        border-radius: 50%;
+        top: -120px;
+        right: -100px;
+    }
+    .badge-orange {
+        background-color: #ffedd5;
+        color: var(--orange-primary);
+        font-weight: 600;
+        padding: 8px 16px;
+        border-radius: 50px;
+        border: 1px solid rgba(234, 88, 12, 0.2);
+    }
+
+    /* Botones */
+    .btn-orange {
+        background-color: var(--orange-primary);
+        color: #ffffff;
+        border: none;
+        border-radius: 12px;
+        padding: 12px 26px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
+    .btn-orange:hover {
+        background-color: var(--orange-hover);
+        color: #ffffff;
+        transform: translateY(-2px);
+    }
+    .btn-outline-orange {
+        border: 2px solid var(--orange-primary);
+        color: var(--orange-primary);
+        border-radius: 12px;
+        padding: 10px 24px;
+        font-weight: 600;
+        background: transparent;
+        transition: all 0.2s ease;
+    }
+    .btn-outline-orange:hover {
+        background-color: var(--orange-primary);
+        color: #ffffff;
+        transform: translateY(-2px);
+    }
+
+    /* Cards */
+    .card-custom {
+        border: 1px solid #f1f5f9;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px -5px rgba(234, 88, 12, 0.05);
+        transition: all 0.3s ease;
+        background: #ffffff;
+    }
+    .card-custom:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 30px -10px rgba(234, 88, 12, 0.14);
+    }
+
+    .feature-icon {
+        width: 64px;
+        height: 64px;
+        font-size: 1.8rem;
+        margin: 0 auto 18px;
+    }
+
+    /* Sección Explora / mini categorías */
+    .explore-card {
+        border-radius: 18px;
+        overflow: hidden;
+        position: relative;
+        height: 200px;
+        box-shadow: 0 10px 25px -5px rgba(234, 88, 12, 0.08);
+    }
+    .explore-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+    .explore-card:hover img {
+        transform: scale(1.08);
+    }
+    .explore-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(15,23,42,0.75), rgba(15,23,42,0.05));
+        display: flex;
+        align-items: flex-end;
+        padding: 18px;
+    }
+    .explore-overlay h5 {
+        color: #fff;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    /* CTA */
+    .cta-section {
+        background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+        border-radius: 32px;
+        color: #fff;
+    }
+    .cta-section .btn-light {
+        border-radius: 12px;
+        font-weight: 600;
+        padding: 12px 26px;
+    }
+    .cta-section .btn-outline-light {
+        border-radius: 12px;
+        font-weight: 600;
+        padding: 10px 24px;
+        border-width: 2px;
+    }
+</style>
 </head>
 <body>
-    <!-- Navegación -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="index.html">
-                <strong>Sitio de prueba par gitflow</strong>
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="index.html">Inicio</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="public/servicios.html">Servicios</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="public/productos.html">Productos</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="public/contactos.html">Contactos</a>
-                    </li>
-                </ul>
+
+<!-- Navegación -->
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top py-3">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+            <div class="icon-box-orange" style="width:38px; height:38px; font-size:1.1rem;">
+                <i class="bi bi-music-note-beamed"></i>
+            </div>
+            <strong class="fs-4 text-dark">Sonora</strong>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto gap-2">
+                <li class="nav-item"><a class="nav-link active fw-bold" href="index.html">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="public/servicios.html">Clases & Tutoriales</a></li>
+                <li class="nav-item"><a class="nav-link" href="public/productos.html">Instrumentos</a></li>
+                <li class="nav-item"><a class="nav-link" href="public/contactos.html">Contacto</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <!-- Hero -->
+    <section class="hero-section text-center">
+        <div class="container position-relative">
+            <span class="badge-orange mb-3 d-inline-block">
+                <i class="bi bi-stars me-1"></i> Tu tienda y academia de música
+            </span>
+            <h1 class="fw-bold display-4 text-dark mb-3">
+                Bienvenido a <span style="color: var(--orange-primary);">Sonora</span>
+            </h1>
+            <p class="lead text-secondary mx-auto mb-4" style="max-width: 650px;">
+                Instrumentos de calidad, clases personalizadas y todo lo que necesitas
+                para vivir la música, en un solo lugar.
+            </p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="public/productos.html" class="btn btn-orange btn-lg">
+                    <i class="bi bi-bag-heart me-1"></i> Ver Instrumentos
+                </a>
+                <a href="public/contactos.html" class="btn btn-outline-orange btn-lg">
+                    <i class="bi bi-chat-dots me-1"></i> Contáctanos
+                </a>
             </div>
         </div>
-    </nav>
+    </section>
 
-    <!-- Contenido Principal -->
-    <main>
-        <!-- Hero Section -->
-        <section class="hero-section text-white text-center py-5">
-            <div class="container">
-                <h1 class="display-4 fw-bold mb-4">¡Bienvenido al  sitio web para gitflow</h1>
-                <p class="lead mb-4">Descubre nuestros servicios, productos y mucho más</p>
-                <button class="btn btn-primary btn-lg" onclick="mostrarMensaje()">Contáctanos</button>
-            </div>
-        </section>
-
-        <!-- Sección de Características -->
-        <section class="features py-5">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-4 mb-4">
-                        <div class="card h-100 shadow-sm">
-                            <div class="card-body text-center">
-                                <h5 class="card-title">🎯 Misión</h5>
-                                <p class="card-text">Proporcionar soluciones de calidad que superen las expectativas de nuestros clientes.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4 mb-4">
-                        <div class="card h-100 shadow-sm">
-                            <div class="card-body text-center">
-                                <h5 class="card-title">👁️ Visión</h5>
-                                <p class="card-text">Ser líderes en innovación y excelencia en la industria.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4 mb-4">
-                        <div class="card h-100 shadow-sm">
-                            <div class="card-body text-center">
-                                <h5 class="card-title">⭐ Valores</h5>
-                                <p class="card-text">Integridad, compromiso y dedicación en todo lo que hacemos.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Sección Call to Action -->
-        <section class="cta-section bg-light py-5">
-            <div class="container text-center">
-                <h2 class="mb-4">¿Listo para comenzar?</h2>
-                <p class="mb-4 lead">Explora nuestros servicios y productos disponibles</p>
-                <div class="d-flex justify-content-center gap-3">
-                    <a href="public/servicios.html" class="btn btn-primary btn-lg px-4">Ver Servicios</a>
-                    <a href="public/productos.html" class="btn btn-outline-success btn-lg px-4">Ver Productos</a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-dark text-white text-center py-4 mt-5">
+    <!-- Misión, Visión, Valores -->
+    <section class="py-5">
         <div class="container">
-            <p class="mb-0">&copy; 2026 Mi Sitio Web. Todos los derechos reservados.</p>
-            <small>Desarrollado con HTML, CSS, JavaScript y Bootstrap</small>
+            <div class="text-center mb-5">
+                <span class="badge-orange mb-2 d-inline-block">Quiénes somos</span>
+                <h2 class="fw-bold">Lo que nos mueve</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card card-custom h-100 p-4 text-center">
+                        <div class="icon-box-orange feature-icon">
+                            <i class="bi bi-bullseye"></i>
+                        </div>
+                        <h5 class="fw-bold">Misión</h5>
+                        <p class="text-muted mb-0">
+                            Proporcionar soluciones musicales de calidad que superen las
+                            expectativas de nuestros clientes.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-custom h-100 p-4 text-center">
+                        <div class="icon-box-orange feature-icon">
+                            <i class="bi bi-eye"></i>
+                        </div>
+                        <h5 class="fw-bold">Visión</h5>
+                        <p class="text-muted mb-0">
+                            Ser líderes en innovación y excelencia dentro de la industria
+                            musical.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-custom h-100 p-4 text-center">
+                        <div class="icon-box-orange feature-icon">
+                            <i class="bi bi-star"></i>
+                        </div>
+                        <h5 class="fw-bold">Valores</h5>
+                        <p class="text-muted mb-0">
+                            Integridad, compromiso y dedicación en cada instrumento y cada
+                            clase que ofrecemos.
+                        </p>
+                    </div>
+                </div>
+            </div>
         </div>
-    </footer>
+    </section>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Custom JS -->
-    <script src="src/scripts/script.js"></script>
+    <!-- Explora -->
+    <section class="py-4">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge-orange mb-2 d-inline-block">Explora</span>
+                <h2 class="fw-bold">Encuentra tu camino en la música</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="public/productos.html" class="text-decoration-none">
+                        <div class="explore-card">
+                            <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=700&q=80" alt="Instrumentos">
+                            <div class="explore-overlay">
+                                <h5><i class="bi bi-disc-fill me-1"></i> Instrumentos</h5>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="public/servicios.html" class="text-decoration-none">
+                        <div class="explore-card">
+                            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=700&q=80" alt="Clases">
+                            <div class="explore-overlay">
+                                <h5><i class="bi bi-mortarboard-fill me-1"></i> Clases & Tutoriales</h5>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="public/contactos.html" class="text-decoration-none">
+                        <div class="explore-card">
+                            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=700&q=80" alt="Contacto">
+                            <div class="explore-overlay">
+                                <h5><i class="bi bi-headset me-1"></i> Habla con Nosotros</h5>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-5">
+        <div class="container">
+            <div class="cta-section text-center py-5 px-4">
+                <h2 class="fw-bold mb-3">¿Listo para comenzar?</h2>
+                <p class="lead mb-4" style="opacity: 0.95;">
+                    Explora nuestros instrumentos y clases disponibles hoy mismo.
+                </p>
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <a href="public/servicios.html" class="btn btn-light btn-lg">Ver Clases</a>
+                    <a href="public/productos.html" class="btn btn-outline-light btn-lg">Ver Instrumentos</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-4 mt-5" style="border-top: 4px solid var(--orange-primary);">
+    <div class="container">
+        <p class="mb-1 fw-semibold">&copy; 2026 Sonora Music Center. Todos los derechos reservados.</p>
+        <small class="text-white-50">Venta de instrumentos de calidad y educación musical accesible.</small>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
