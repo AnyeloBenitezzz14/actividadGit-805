@@ -3,59 +3,355 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contactos - Mi Sitio Web</title>
+    <title>Contacto | Sonora - Instrumentos & Clases</title>
+
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="../src/styles/style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --orange-primary: #ea580c;
+            --orange-hover: #c2410c;
+            --orange-soft: #fff7ed;
+            --orange-badge: #ffedd5;
+            --orange-accent: #f97316;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fafaf9;
+            color: var(--text-dark);
+        }
+
+        /* Navbar estilo limpio con acento naranja */
+        .navbar-custom {
+            background-color: #ffffff;
+            border-bottom: 2px solid var(--orange-badge);
+        }
+        .navbar-custom .nav-link {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+        .navbar-custom .nav-link.active, 
+        .navbar-custom .nav-link:hover {
+            color: var(--orange-primary);
+        }
+
+        /* Hero / Encabezado */
+        .hero-contact {
+            background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+            padding: 65px 0 50px;
+            border-bottom-left-radius: 32px;
+            border-bottom-right-radius: 32px;
+        }
+        .badge-orange {
+            background-color: #ffedd5;
+            color: var(--orange-primary);
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 50px;
+            border: 1px solid rgba(234, 88, 12, 0.2);
+        }
+
+        /* Tarjetas de contacto e imágenes */
+        .card-custom {
+            border: 1px solid #f1f5f9;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px -5px rgba(234, 88, 12, 0.05);
+            transition: all 0.3s ease;
+            background: #ffffff;
+        }
+        .card-custom:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -10px rgba(234, 88, 12, 0.12);
+        }
+
+        .icon-box-orange {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background-color: var(--orange-soft);
+            color: var(--orange-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        /* Estilos de botones */
+        .btn-orange {
+            background-color: var(--orange-primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .btn-orange:hover {
+            background-color: var(--orange-hover);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        /* Video Container Optimizado (Aspect Ratio 16:9) */
+        .video-container {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+        .video-container img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            filter: brightness(0.85);
+            transition: filter 0.3s ease;
+        }
+        .video-container:hover img {
+            filter: brightness(0.75);
+        }
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 56px;
+            height: 56px;
+            background-color: var(--orange-primary);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 0 20px rgba(234, 88, 12, 0.5);
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+        .play-btn:hover {
+            color: #fff;
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        /* Ajustes de inputs */
+        .form-control, .form-select {
+            border-radius: 10px;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--orange-accent);
+            box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.15);
+        }
+    </style>
 </head>
 <body>
+
     <!-- Navegación -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="../index.html">
-                <strong>Mi Sitio Web</strong>
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+                <div class="icon-box-orange" style="width:38px; height:38px; font-size:1.1rem;">
+                    <i class="bi bi-music-note-beamed"></i>
+                </div>
+                <strong class="fs-4 text-dark">Sonora</strong>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="../index.html">Inicio</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="servicios.html">Servicios</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="productos.html">Productos</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="contactos.html">Contactos</a>
-                    </li>
+                <ul class="navbar-nav ms-auto gap-2">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="productos.html">Productos</a></li>
+                    <li class="nav-item"><a class="nav-link active fw-bold" href="contactos.html">Contacto</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
+    <!-- Header / Hero con tonos naranjas suaves -->
+    <header class="hero-contact text-center">
+        <div class="container">
+            <span class="badge-orange mb-3 d-inline-block">
+                <i class="bi bi-headset me-1"></i> Asesoría Musical Personalizada
+            </span>
+            <h1 class="fw-bold display-5 text-dark mb-3">¿Tienes dudas sobre un instrumento o clase?</h1>
+            <p class="lead text-secondary mx-auto mb-0" style="max-width: 650px;">
+                Escríbenos para elegir tu primera guitarra, piano o agendar una sesión tutorial con nuestros instructores.
+            </p>
+        </div>
+    </header>
+
     <!-- Contenido Principal -->
-  
+    <main class="container my-5">
+        <div class="row g-4">
+            
+            <!-- Columna Izquierda: Información de Contacto, Galería y Video -->
+            <div class="col-lg-5">
+                <div class="d-flex flex-column gap-4">
+                    
+                    <!-- Tarjeta: Ubicación y Atención -->
+                    <div class="card card-custom p-4">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="icon-box-orange flex-shrink-0">
+                                <i class="bi bi-geo-alt-fill"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold mb-1">Visítanos en Tienda</h5>
+                                <p class="text-muted small mb-2">Av. de la Música #404, Zona Centro</p>
+                                <span class="badge bg-light text-dark border">
+                                    <i class="bi bi-clock me-1 text-warning"></i> Lun - Sáb: 9:00 AM - 7:00 PM
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta: WhatsApp & Email -->
+                    <div class="card card-custom p-4">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="icon-box-orange flex-shrink-0">
+                                <i class="bi bi-whatsapp"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold mb-1">WhatsApp & Atención Rápida</h5>
+                                <p class="text-muted small mb-1">+57 300 123 4567</p>
+                                <p class="text-muted small mb-0">contacto@sonoramusic.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bloque Video Promocional / Demo de Clases -->
+                    <div class="card card-custom p-3">
+                        <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-play-circle-fill text-danger me-1"></i> Conoce nuestra Academia</h6>
+                        <p class="text-muted small mb-3">Mira un recorrido rápido de cómo funcionan nuestras clases particulares y taller de instrumentos.</p>
+                        
+                        <div class="video-container">
+                            <!-- Imagen de portada optimizada (Unsplash CDN con WebP/compression) -->
+                            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80" 
+                                 alt="Clase de música en vivo" 
+                                 loading="lazy">
+                            <!-- Botón modal o enlace a video -->
+                            <a href="https://www.youtube.com" target="_blank" class="play-btn" aria-label="Reproducir video">
+                                <i class="bi bi-play-fill ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Formulario de Contacto -->
+            <div class="col-lg-7">
+                <div class="card card-custom p-4 p-md-5">
+                    
+                    <!-- Mensaje de éxito -->
+                    <div id="successAlert" class="alert alert-success alert-dismissible fade show d-none border-0 shadow-sm mb-4" style="background-color: #d1fae5; color: #065f46;">
+                        <i class="bi bi-check-circle-fill me-2 fs-5"></i>
+                        <strong>¡Mensaje enviado!</strong> Te responderemos en menos de 24 horas.
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="text-uppercase fw-bold text-muted small" style="letter-spacing: 1px;">Formulario</span>
+                    </div>
+                    <h3 class="fw-bold text-dark mb-1">Envíanos una consulta</h3>
+                    <p class="text-muted small mb-4">Completa el formulario y te enviaremos la información de precios, stock o cuotas de las clases.</p>
+
+                    <form id="contactForm" class="needs-validation" novalidate>
+                        <div class="row g-3">
+                            
+                            <!-- Nombre -->
+                            <div class="col-md-6">
+                                <label for="nombre" class="form-label fw-semibold small">Nombre completo</label>
+                                <input type="text" class="form-control" id="nombre" placeholder="Ej. Camila Torres" required>
+                                <div class="invalid-feedback">Por favor ingresa tu nombre.</div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="col-md-6">
+                                <label for="email" class="form-label fw-semibold small">Correo electrónico</label>
+                                <input type="email" class="form-control" id="email" placeholder="camila@ejemplo.com" required>
+                                <div class="invalid-feedback">Ingresa un correo válido.</div>
+                            </div>
+
+                            <!-- Teléfono -->
+                            <div class="col-md-6">
+                                <label for="telefono" class="form-label fw-semibold small">Teléfono / WhatsApp</label>
+                                <input type="tel" class="form-control" id="telefono" placeholder="+57 310 000 0000">
+                            </div>
+
+                            <!-- Tipo de Servicio / Consulta -->
+                            <div class="col-md-6">
+                                <label for="motivo" class="form-label fw-semibold small">¿Qué necesitas?</label>
+                                <select class="form-select" id="motivo" required>
+                                    <option selected disabled value="">Selecciona opción...</option>
+                                    <option value="compra">Comprar un Instrumento</option>
+                                    <option value="clases">Información sobre Clases / Tutoriales</option>
+                                    <option value="mantenimiento">Reparación / Calibración</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                                <div class="invalid-feedback">Selecciona una categoría.</div>
+                            </div>
+
+                            <!-- Instrumento de Interés -->
+                            <div class="col-12">
+                                <label for="instrumento" class="form-label fw-semibold small">Instrumento de interés <span class="text-muted">(Opcional)</span></label>
+                                <input type="text" class="form-control" id="instrumento" placeholder="Ej. Guitarra acústica, Piano eléctrico, Batería...">
+                            </div>
+
+                            <!-- Mensaje -->
+                            <div class="col-12">
+                                <label for="mensaje" class="form-label fw-semibold small">Mensaje o pregunta</label>
+                                <textarea class="form-control" id="mensaje" rows="4" placeholder="Escribe tu consulta detalladamente..." required></textarea>
+                                <div class="invalid-feedback">Por favor escribe tu mensaje.</div>
+                            </div>
+
+                            <!-- Aceptación -->
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="terms" required>
+                                    <label class="form-check-label text-muted small" for="terms">
+                                        Acepto recibir respuesta sobre esta solicitud.
+                                    </label>
+                                    <div class="invalid-feedback">Debes aceptar los términos para enviar.</div>
+                                </div>
+                            </div>
+
+                            <!-- Botón Enviar -->
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="btn btn-orange w-100 d-flex align-items-center justify-content-center gap-2">
+                                    <i class="bi bi-send-fill"></i> Enviar Consulta
+                                </button>
+                            </div>
+
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
 
     <!-- Footer -->
-    <footer class="bg-dark text-white text-center py-4 mt-5">
+    <footer class="bg-dark text-white text-center py-4 mt-5" style="border-top: 4px solid var(--orange-primary);">
         <div class="container">
-            <p class="mb-0">&copy; 2026 Mi Sitio Web. Todos los derechos reservados.</p>
-            <small>Desarrollado con HTML, CSS, JavaScript y Bootstrap</small>
+            <p class="mb-1 fw-semibold">&copy; 2026 Sonora Music Center. Todos los derechos reservados.</p>
+            <small class="text-white-50">Venta de instrumentos de calidad y educación musical accesible.</small>
         </div>
     </footer>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Custom JS -->
-    <script src="../src/scripts/script.js"></script>
-
+    <!-- Script de Validación -->
     <script>
         const form = document.getElementById('contactForm');
         form.addEventListener('submit', function (e) {
@@ -67,7 +363,9 @@
             }
             form.reset();
             form.classList.remove('was-validated');
-            document.getElementById('successAlert').classList.remove('d-none');
+            const alert = document.getElementById('successAlert');
+            alert.classList.remove('d-none');
+            alert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         });
     </script>
 </body>
